@@ -1,0 +1,55 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n, m;
+
+    cout << "Enter number of rows: ";
+    cin >> n;
+
+    cout << "Enter number of columns: ";
+    cin >> m;
+
+    int matrix[n][m];
+    int values[n * m];
+    int index = 0;
+
+    cout << "Enter matrix elements:\n";
+    for (int r = 0; r < n; r++) {
+        for (int c = 0; c < m; c++) {
+            cin >> matrix[r][c];
+            values[index++] = matrix[r][c];
+        }
+    }
+
+    // Sorting the 1D array 
+    for (int i = 0; i < n * m - 1; i++) {
+        int smallest = i;
+        for (int j = i + 1; j < n * m; j++) {
+            if (values[j] < values[smallest]) {
+                smallest = j;
+            }
+        }
+        int temp = values[i];
+        values[i] = values[smallest];
+        values[smallest] = temp;
+    }
+
+    // Puting sorted elements back into matrix
+    index = 0;
+    for (int r = 0; r < n; r++) {
+        for (int c = 0; c < m; c++) {
+            matrix[r][c] = values[index++];
+        }
+    }
+
+    cout << "Sorted matrix:\n";
+    for (int r = 0; r < n; r++) {
+        for (int c = 0; c < m; c++) {
+            cout << matrix[r][c] << " ";
+        }
+        cout << endl;
+    }
+
+    return 0;
+}

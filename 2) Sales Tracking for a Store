@@ -1,0 +1,75 @@
+#include<iostream>
+using namespace std;
+
+const int days = 7;
+const int Products = 5;
+
+// Function to input sales
+void inputSales(int sales[days][Products]) {
+    for (int i = 0; i < days; i++) {
+        for (int j = 0; j < Products; j++) {
+            cout << "Day " << i + 1 << " Sales for Product " << j + 1 << ": ";
+            cin >> sales[i][j];
+        }
+        cout << endl;
+    }
+}
+
+// Function to calculate weekly sales for each product
+void calculateRevenue(int sales[days][Products], int weeklyRevenue[Products]) {
+    for (int j = 0; j < Products; j++) {
+        weeklyRevenue[j] = 0;
+        for (int i = 0; i < days; i++) {
+            weeklyRevenue[j] += sales[i][j];
+        }
+        cout << "Total weekly revenue for Product " << j + 1
+             << " is: " << weeklyRevenue[j] << endl;
+    }
+}
+
+// Function to find product with maximum weekly revenue
+void findMaxProduct(int weeklyRevenue[Products]) {
+    int max = weeklyRevenue[0];
+    int productIndex = 0;
+
+    for (int j = 1; j < Products; j++) {
+        if (weeklyRevenue[j] > max) {
+            max = weeklyRevenue[j];
+            productIndex = j;
+        }
+    }
+
+    cout << "\nProduct " << productIndex + 1
+         << " generated the maximum weekly revenue: " << max << endl;
+}
+
+// Function to find best sales day overall
+void findBestDay(int sales[days][Products]) {
+    int maxSales = sales[0][0];
+    int bestDay = 0;
+
+    for (int i = 0; i < days; i++) {
+        int dayTotal = 0;
+        for (int j = 0; j < Products; j++) {
+            dayTotal += sales[i][j];
+        }
+
+        if (dayTotal > maxSales) {
+            maxSales = dayTotal;
+            bestDay = i;
+        }
+    }
+
+    cout << "Best sales day is Day " << bestDay + 1
+         << " with total sales: " << maxSales << endl;
+}
+
+int main() {
+    int sales[days][Products];
+    int weeklyRevenue[Products];
+
+    inputSales(sales);
+    calculateRevenue(sales, weeklyRevenue);
+    findMaxProduct(weeklyRevenue);
+    findBestDay(sales);
+}

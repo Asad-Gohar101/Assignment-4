@@ -1,0 +1,29 @@
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    vector<vector<int>> matrix;
+    vector<int> row;
+
+    cout << "Enter the elements of the matrix:" << endl;
+
+    for (int i = 0; i < 2; i++) {
+        for (int j = 0; j < 5; j++) {
+            int value;
+            cin >> value;
+            row.push_back(value);
+        }
+        matrix.push_back(row);
+    }
+
+    cout << "The matrix is:" << endl;
+    for (int i = 0; i < matrix.size(); i++) {
+        for (int x : matrix[i]) {
+            cout << x << " ";
+        }
+        cout << endl;
+    }
+
+    return 0;
+}

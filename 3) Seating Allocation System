@@ -1,0 +1,107 @@
+#include<iostream>
+using namespace std;
+
+const int rows=10;
+const int cols=10;
+
+void DisplaySeats(int seats[rows][cols]){
+
+    cout<<"\nSeating Arrangement (0 = Available, 1 = Booked):\n"<<endl;
+    for(int i=0; i<rows; i++){
+        for(int j=0; j<cols; j++){
+            cout<<seats[i][j]<<" ";
+        }
+        cout<<endl;
+    }
+}
+
+void ReserveSeat(int seats[rows][cols]){
+
+    int r, c;
+    cout<<"\nEnter row number (1-10) to reserve: ";
+    cin>>r;
+    cout<<"Enter column number (1-10) to reserve: ";
+    cin>>c;
+    if(r<1 || r>10 || c<1 || c>10){ //to makwe sure input is valid
+        cout<<"\nInvalid seat selection. Please choose row and column between 1 and 10.\n"<<endl;
+        return;
+    }
+    if(seats[r-1][c-1] == 0){   // -1 as array index starts from 0
+        seats[r-1][c-1] = 1;   
+        cout<<"\nSeat at Row "<<r<<" Column "<<c<<" has been successfully reserved.\n"<<endl;
+    } else {
+        cout<<"\nSeat at Row "<<r<<" Column "<<c<<" is already booked. Please choose another seat.\n"<<endl;
+    }
+}
+
+void CancelSeats(int seats[rows][cols]){
+
+    int r, c;
+    cout<<"\nEnter row number (1-10) to for the Seat to be Cancelled: ";
+    cin>>r;
+    cout<<"Enter column number (1-10) to for the Seat to be Cancelled: ";
+    cin>>c;
+    if(r<1 || r>10 || c<1 || c>10){ //to makwe sure input is valid
+        cout<<"\nInvalid seat selection. Please choose row and column between 1 and 10.\n"<<endl;
+        return;
+    }
+    if(seats[r-1][c-1] == 1){   // -1 as array index starts from 0
+        seats[r-1][c-1] = 0;   
+        cout<<"\nSeat at Row "<<r<<" Column "<<c<<" has been successfully cancelled.\n"<<endl;
+    } else {
+        cout<<"\nSeat at Row "<<r<<" Column "<<c<<" is already unbooked. Please choose another seat.\n"<<endl;
+    }
+}
+
+void countRows(int seats[rows][cols]) {  //To check if the rows are full, partial (some 0 and soem 1) or empty
+    int full = 0, partial = 0, empty = 0;
+
+    for (int i = 0; i < rows; i++) {
+        int count = 0;
+
+        for (int j = 0; j < cols; j++) {
+            if (seats[i][j] == 1)
+                count++;
+        }
+
+        if (count == 0)
+            empty++;
+        else if (count == cols)
+            full++;
+        else
+            partial++;
+    }
+
+    cout << "\nEmpty rows: " << empty;
+    cout << "\nPartially occupied rows: " << partial;
+    cout << "\nFully occupied rows: " << full << endl;
+}
+
+int main(){
+
+    int seats[rows][cols] = {0}; // Initialize all seats to available 
+
+    int choice;
+
+    do {
+        cout << "\n BUS SEATING SYSTEM \n"<<endl;
+        cout << "1. Display Seats\n";
+        cout << "2. Reserve a Seat\n";
+        cout << "3. Cancel a Seat\n";
+        cout << "4. Count Seat Rows\n";
+        cout << "5. Exit\n"<<endl;
+        cout << "Enter choice: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1: DisplaySeats(seats); break;
+            case 2: ReserveSeat(seats); break;
+            case 3: CancelSeats(seats); break;
+            case 4: countRows(seats); break;
+            case 5: cout << "Exiting program...\n"; break;
+            default: cout << "Invalid choice!\n";
+        }
+    } while (choice != 5);
+
+    return 0;
+}

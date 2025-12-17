@@ -1,0 +1,76 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int rows, cols;
+    cin >> rows >> cols;
+
+    char puzzle[rows][cols];
+
+    //puzzle grid
+    for (int r = 0; r < rows; r++) {
+        for (int c = 0; c < cols; c++) {
+            cin >> puzzle[r][c];
+        }
+    }
+
+    int hWords = 0, vWords = 0;
+    char longest[100];
+    int longestLen = 0;
+
+    //horizontal words
+    for (int r = 0; r < rows; r++) {
+        int currentLen = 0;
+        char temp[100];
+
+        for (int c = 0; c <= cols; c++) {
+            if (c < cols && puzzle[r][c] != '-') {
+                temp[currentLen++] = puzzle[r][c];
+            } else {
+                if (currentLen >= 3) {
+                    hWords++;
+
+                    if (currentLen > longestLen) {
+                        longestLen = currentLen;
+                        for (int i = 0; i < currentLen; i++) {
+                            longest[i] = temp[i];
+                        }
+                        longest[currentLen] = '\0';
+                    }
+                }
+                currentLen = 0;
+            }
+        }
+    }
+
+    //vertical words
+    for (int c = 0; c < cols; c++) {
+        int currentLen = 0;
+        char temp[100];
+
+        for (int r = 0; r <= rows; r++) {
+            if (r < rows && puzzle[r][c] != '-') {
+                temp[currentLen++] = puzzle[r][c];
+            } else {
+                if (currentLen >= 3) {
+                    vWords++;
+
+                    if (currentLen > longestLen) {
+                        longestLen = currentLen;
+                        for (int i = 0; i < currentLen; i++) {
+                            longest[i] = temp[i];
+                        }
+                        longest[currentLen] = '\0';
+                    }
+                }
+                currentLen = 0;
+            }
+        }
+    }
+
+    cout << "Horizontal words: " << hWords << endl;
+    cout << "Vertical words: " << vWords << endl;
+    cout << "Longest word: " << longest << endl;
+
+    return 0;
+}

@@ -1,0 +1,31 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int row, col;
+    cout << "Enter the number of rows: ";
+    cin >> row;
+    cout << "Enter the number of columns: ";
+    cin >> col;
+    int matrix[row][col];
+    cout << "Enter the elements of the matrix:\n";
+    for (int i = 0; i < row; i++) {
+        for (int j = 0; j < col; j++) {
+            cin >> matrix[i][j];
+        }
+    }
+    cout << "Snake pattern: ";
+    for (int i = 0; i < row; i++) {
+        if (i % 2 == 0) {                        /*as the first row is even indexed 
+                                                 and 2nd row will be odd asd so on*/                                             
+            for (int j = 0; j < col; j++) {
+                cout << matrix[i][j] << " ";  //printing the row in simple order
+            }
+        } else { //
+            for (int j = col - 1; j >= 0; j--) {  //for reverse order we intialize j to col-1 (due to 0 index) and decrement it from right to left
+                cout << matrix[i][j] << " ";
+            }
+        }
+    }
+    return 0;
+}
