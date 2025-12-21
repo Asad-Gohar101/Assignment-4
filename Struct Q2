@@ -1,0 +1,82 @@
+#include <iostream>
+#include <vector>
+#include <string>
+using namespace std;
+
+struct Student {
+    string name;
+    string id;
+};
+
+struct Course {
+    string courseName;
+    string courseCode;
+    vector<Student> students;
+};
+
+Student inputStudent() {
+    Student stu;
+
+    cout << "  Enter student name: ";
+    cin >> stu.name;
+
+    cout << "  Enter student ID: ";
+    cin >> stu.id;
+
+    return stu;
+}
+
+Course inputCourse() {
+    Course crs;
+    int studentCount;
+
+    cout << "Enter course name: ";
+    cin >> crs.courseName;
+
+    cout << "Enter course code: ";
+    cin >> crs.courseCode;
+
+    cout << "Number of enrolled students: ";
+    cin >> studentCount;
+
+    for (int i = 0; i < studentCount; i++) {
+        cout << " Student " << i + 1 << " details:\n";
+        crs.students.push_back(inputStudent());
+    }
+
+    return crs;
+}
+
+void displayStudent(const Student &stu) {
+    cout << "    Name: " << stu.name << ", ID: " << stu.id << endl;
+}
+
+void displayCourse(const Course &crs) {
+    cout << "Course Name: " << crs.courseName
+         << ", Code: " << crs.courseCode << endl;
+
+    cout << "  Enrolled Students:\n";
+    for (int i = 0; i < crs.students.size(); i++) {
+        displayStudent(crs.students[i]);
+    }
+}
+
+int main() {
+    int numCourses;
+    cout << "Enter number of courses: ";
+    cin >> numCourses;
+
+    vector<Course> courses;
+
+    for (int i = 0; i < numCourses; i++) {
+        cout << "\nCourse " << i + 1 << " details:\n";
+        courses.push_back(inputCourse());
+    }
+
+    for (int i = 0; i < courses.size(); i++) {
+        cout << "\n=== Course " << i + 1 << " Enrollment Details ===\n";
+        displayCourse(courses[i]);
+    }
+
+    return 0;
+}
